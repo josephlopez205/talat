@@ -412,3 +412,51 @@
 .krathong svg { display: block; width: 112px; height: 90px; animation: bob 4.2s 1s ease-in-out infinite; filter: drop-shadow(0 0 14px rgb(var(--n-mango-rgb) / 0.55)); }
 .krathong-ripple { position: absolute; left: 50%; top: 66px; width: 180px; height: 40px; border-radius: 50%; border: 1.5px solid rgb(var(--n-mango-rgb) / 0.55);
   animation: ripple 1.6s 0.5s ease-out both; }
+
+/* ---------- phones and tablets ---------- */
+.n-menu-btn { display: none; }
+@media (hover: none) { .hover-only { display: none; } }
+@media (max-width: 960px) {
+  .n-nav-inner { gap: 10px; }
+  .n-nav .n-btn { margin-left: auto; padding: 10px 18px; }
+  .n-menu-btn { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; background: none; color: var(--n-text); cursor: pointer; }
+  .n-menu-btn svg { width: 24px; height: 24px; }
+  .n-nav-links.is-open { position: absolute; top: 100%; left: 0; right: 0; display: flex; flex-direction: column; gap: 0; margin: 0; padding: 6px 28px 14px;
+    background: var(--n-bg); border-bottom: 1px solid var(--n-line); box-shadow: 0 24px 40px -16px rgb(0 0 0 / 0.7); }
+  .n-nav-links.is-open a { padding: 13px 0; font-size: 17px; color: var(--n-text); }
+  .n-nav-links.is-open a + a { border-top: 1px solid var(--n-line); }
+  .n-github, .n-back { min-height: 44px; display: inline-flex; align-items: center; }
+  /* iOS zooms the page when a focused field is set smaller than 16px. */
+  .try-field select, .n-login-card input { font-size: 16px; }
+  .try-seg button, .try-toggles button { min-height: 44px; }
+  .try-stepper button { width: 44px; height: 44px; }
+}
+@media (max-width: 600px) {
+  .n-nav-links.is-open { padding-left: 18px; padding-right: 18px; }
+  .ticker-label { padding: 0 12px; }
+  .ticker-label-more { display: none; }
+  .river-hero .voyage:nth-child(n + 5) { display: none; }
+  .n-hero-note { left: 18px; right: 18px; bottom: 14px; width: fit-content; padding: 5px 12px; border-radius: 12px; background: rgb(var(--n-deep-rgb) / 0.65); opacity: 1; }
+  .n-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .n-stats-grid > div { padding: 22px 0 22px 16px; }
+  .n-stats-grid > div:nth-child(odd) { padding: 22px 12px 22px 0; }
+  .n-stats-grid strong { font-size: clamp(30px, 10vw, 38px); }
+  .n-name { padding-bottom: 48px; }
+  /* .n-mock is also an .n-wrap, whose phone padding would inset the window bar. */
+  .n-mock { padding: 0; }
+  .n-mock-result { padding: 20px; }
+  .n-mock-result strong { font-size: clamp(40px, 13vw, 48px); }
+  /* Room under the note for the water and the krathong. */
+  .try-result { padding-bottom: 160px; }
+  .krathong { right: 8%; }
+  .skyline-axis, .skyline-mark text { font-size: 32px; }
+  .skyline-mark-link { display: none; }
+  .n-closing { margin-top: 76px; padding-top: 72px; }
+  .n-closing-inner { width: auto; margin: 0 18px; }
+  .n-login-art { min-height: 320px; }
+  .n-login-main { padding: 36px 18px 48px; }
+}
+/* The panels rotate on their own; one shared height keeps the page below from jumping. */
+@media (max-width: 960px) { .showcase-panel { min-height: 540px; align-content: start; } }
+@media (max-width: 600px) { .showcase-panel { min-height: 590px; } }
+@media (max-width: 350px) { .showcase-panel { min-height: 680px; } }

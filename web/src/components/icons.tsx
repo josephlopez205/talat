@@ -30,3 +30,9 @@ export const IconLogout = () => (
 export const IconKeyboard = () => (
   <svg {...base}><rect x="2" y="6" width="20" height="12" rx="2" /><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10" /></svg>
 );
+export const IconMenu = () => (
+  <svg {...base}><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+);
+export const IconClose = () => (
+  <svg {...base}><path d="m6 6 12 12M18 6 6 18" /></svg>
+);

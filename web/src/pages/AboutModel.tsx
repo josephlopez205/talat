@@ -95,7 +95,7 @@ export default function AboutModel({ meta }: { meta: Metadata }) {
           <div className="card span-2">
             <Disclosure title="Check on an earlier market snapshot"
                         summary={`2026-03-30, six months before training · still ${drift[0] ? pct(drift[0].improvement_pct, 1) : ""} better than the baseline on unseen listings`}>
-            <div className="table-scroll">
+            <div className="table-scroll is-stacked is-stacked-wide">
               <table className="table">
                 <thead>
                   <tr>
@@ -110,12 +110,12 @@ export default function AboutModel({ meta }: { meta: Metadata }) {
                 <tbody>
                   {drift.map((d) => (
                     <tr key={d.segment}>
-                      <td>{d.segment.charAt(0).toUpperCase() + d.segment.slice(1)}</td>
-                      <td className="num">{d.n.toLocaleString()}</td>
-                      <td className="num">{baht(d.model_mae_baht)}</td>
-                      <td className="num">{baht(d.baseline_mae_baht)}</td>
-                      <td className="num">{pct(d.improvement_pct, 1)}</td>
-                      <td className="num">{pct(d.range_80_coverage)}</td>
+                      <td className="cell-wide strong">{d.segment.charAt(0).toUpperCase() + d.segment.slice(1)}</td>
+                      <td className="num" data-label="Count">{d.n.toLocaleString()}</td>
+                      <td className="num" data-label="Average error">{baht(d.model_mae_baht)}</td>
+                      <td className="num" data-label="Baseline">{baht(d.baseline_mae_baht)}</td>
+                      <td className="num" data-label="Improvement">{pct(d.improvement_pct, 1)}</td>
+                      <td className="num" data-label="In 80% range">{pct(d.range_80_coverage)}</td>
                     </tr>
                   ))}
                 </tbody>

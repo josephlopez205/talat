@@ -19,7 +19,7 @@ export function AdjustmentTimeline({ decisions, threshold }: { decisions: Decisi
   });
 
   return (
-    <svg className="chart" viewBox={`0 0 ${W} ${H}`} role="img"
+    <svg className="chart chart-wide" viewBox={`0 0 ${W} ${H}`} role="img"
          aria-label={`Adjustment versus suggestion for ${rows.length} decisions, oldest to newest`}>
       <rect className="band-warn" x={PAD.l} y={y(lim)} width={W - PAD.l - PAD.r} height={y(threshold) - y(lim)} />
       <rect className="band-warn" x={PAD.l} y={y(-threshold)} width={W - PAD.l - PAD.r} height={y(-lim) - y(-threshold)} />

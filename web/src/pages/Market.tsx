@@ -76,7 +76,7 @@ export default function Market() {
           <h1>Bangkok, by asking price</h1>
           <p className="muted">
             {data.points.length.toLocaleString()} listings sampled from the training snapshot (2026-09-22). These are
-            asking prices, not what guests paid. Filter, hover a dot, or click the map to light up a district.
+            asking prices, not what guests paid. Filter, inspect a dot, or select a district on the map to light it up.
           </p>
         </div>
       </div>
@@ -92,13 +92,13 @@ export default function Market() {
             </div>
           )}
           {hover && (
-            <div className="hover-card" style={{ left: hover.x, top: hover.y }}>
+            <div className="hover-card" style={{ left: `clamp(95px, ${hover.x}px, calc(100% - 95px))`, top: `max(105px, ${hover.y}px)` }}>
               <strong style={{ color: TIERS[tierOf(hover.point[2])].color }}>{baht(hover.point[2])}</strong>
               {roomLabel(data.room_types[hover.point[3]])}
               <div className="muted">{data.districts[hover.point[4]]}</div>
             </div>
           )}
-          <span className="map-corner">{selected.length.toLocaleString()} shown · click the map to select a district · lines: BTS & MRT</span>
+          <span className="map-corner">{selected.length.toLocaleString()} shown · select a district on the map · lines: BTS & MRT</span>
         </div>
 
         <div>
@@ -157,7 +157,7 @@ export default function Market() {
       <div className="card" style={{ marginTop: 20 }}>
         <div className="card-head">
           <h3>District board</h3>
-          <span className="muted small">Median asking price per night · districts with 15+ listings in the sample · click a row to light it up</span>
+          <span className="muted small">Median asking price per night · districts with 15+ listings in the sample · select a row to light it up</span>
         </div>
         <div className="board table-scroll">
           <table className="table">
@@ -173,7 +173,7 @@ export default function Market() {
                 <tr key={r.idx} className={district === r.idx ? "active" : ""} aria-selected={district === r.idx}
                     onClick={() => setDistrict(district === r.idx ? null : r.idx)}>
                   <td>{r.name}</td>
-                  <td className="num"><span className="board-bar" style={{ width: `${(r.median / maxMedian) * 80}px` }} />{baht(r.median)}</td>
+                  <td className="num"><span className="board-bar" style={{ ["--share" as string]: r.median / maxMedian }} />{baht(r.median)}</td>
                   <td className="num">{r.count.toLocaleString()}</td>
                 </tr>
               ))}

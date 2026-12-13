@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FIGURES, PRODUCT, PRODUCT_THAI, TAGLINE } from "../brand";
 import { TIERS, useCityData } from "../cityData";
 import BeforeAfter from "../components/BeforeAfter";
@@ -6,6 +6,7 @@ import BoatMark from "../components/BoatMark";
 import CityGlow, { type Projector } from "../components/CityGlow";
 import FeatureShowcase from "../components/FeatureShowcase";
 import HeroPings from "../components/HeroPings";
+import { IconClose, IconMenu } from "../components/icons";
 import LiveTry from "../components/LiveTry";
 import PriceSkyline from "../components/PriceSkyline";
 import RiverScene from "../components/RiverScene";
@@ -75,7 +76,15 @@ export default function Landing({ signedIn }: { signedIn: boolean }) {
   const cta = signedIn ? { href: "/app#price", label: `Open ${PRODUCT}` } : { href: "/login", label: "Start pricing" };
   const projector = useRef<Projector | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [menuOpen, setMenuOpen] = useState(false);
   useRevealAll([data]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
 
   return (
     <div className="neon">
@@ -87,7 +96,7 @@ export default function Landing({ signedIn }: { signedIn: boolean }) {
             <BoatMark size={30} />
             <span>{PRODUCT}<small lang="th">{PRODUCT_THAI}</small></span>
           </Link>
-          <nav aria-label="Main" className="n-nav-links">
+          <nav id="main-nav" aria-label="Main" className={`n-nav-links ${menuOpen ? "is-open" : ""}`} onClick={() => setMenuOpen(false)}>
             <a href="#product">Product</a>
             <a href="#try">Try it</a>
             <a href="#features">Features</a>
@@ -97,6 +106,10 @@ export default function Landing({ signedIn }: { signedIn: boolean }) {
           <Link href={cta.href} className="n-btn n-btn-outline">
             {signedIn ? `Open ${PRODUCT}` : "Log in"}
           </Link>
+          <button type="button" className="n-menu-btn" aria-expanded={menuOpen} aria-controls="main-nav"
+                  aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen(!menuOpen)}>
+            {menuOpen ? <IconClose /> : <IconMenu />}
+          </button>
         </div>
       </header>
 
@@ -120,7 +133,7 @@ export default function Landing({ signedIn }: { signedIn: boolean }) {
               </div>
             </div>
           </RiverScene>
-          <p className="n-hero-note">The boats carry real asking prices from Bangkok listings. Hover one to stop it.</p>
+          <p className="n-hero-note">The boats carry real asking prices from Bangkok listings.<span className="hover-only"> Hover one to stop it.</span></p>
         </section>
 
         {data && <Ticker data={data} />}
@@ -374,7 +387,7 @@ export default function Landing({ signedIn }: { signedIn: boolean }) {
         <div className="n-wrap n-footer-inner">
           <div>
             <span className="n-logo n-logo-sm"><BoatMark size={20} animate={false} />{PRODUCT}</span>
-            <p>{TAGLINE}. Built in Bangkok.</p>
+            <p>{TAGLINE}.</p>
             <a className="n-github" href="https://github.com/josephlopez205" target="_blank" rel="noreferrer">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                 <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />

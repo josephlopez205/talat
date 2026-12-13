@@ -65,7 +65,7 @@ export default function PilotLog({ meta }: { meta: Metadata }) {
         <div className="log-grid">
           <div className="card">
             <div className="card-head"><h3>Recent decisions</h3><span className="muted small">newest first</span></div>
-            <div className="table-scroll">
+            <div className="table-scroll is-stacked">
               <table className="table">
                 <thead>
                   <tr>
@@ -80,17 +80,17 @@ export default function PilotLog({ meta }: { meta: Metadata }) {
                 <tbody>
                   {(allRows ? decisions : decisions.slice(0, 8)).map((d, i) => (
                     <tr key={`${d.timestamp}-${i}`}>
-                      <td className="nowrap">{shortDate(d.timestamp)}</td>
-                      <td>
+                      <td className="nowrap cell-wide cell-meta">{shortDate(d.timestamp)}</td>
+                      <td className="cell-wide">
                         {d.neighbourhood || "–"}
                         <div className="muted small">{d.room_type} · {d.accommodates} guests</div>
                       </td>
-                      <td className="num">{baht(d.suggested_price)}</td>
-                      <td className="num strong">{baht(d.final_price)}</td>
-                      <td className={`num ${Math.abs(d.adjustment_pct) > t.size ? "text-warn" : ""}`}>
+                      <td className="num" data-label="Suggested">{baht(d.suggested_price)}</td>
+                      <td className="num strong" data-label="Published">{baht(d.final_price)}</td>
+                      <td className={`num ${Math.abs(d.adjustment_pct) > t.size ? "text-warn" : ""}`} data-label="Change">
                         {Math.abs(d.adjustment_pct) < 0.005 ? "—" : signedPct(d.adjustment_pct)}
                       </td>
-                      <td>
+                      <td className="cell-wide">
                         {meta.decision_reasons[d.reason] ?? d.reason}
                         {d.note && <div className="muted small">{d.note}</div>}
                       </td>

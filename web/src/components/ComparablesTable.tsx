@@ -4,7 +4,7 @@ import { baht } from "../format";
 export default function ComparablesTable({ comparables }: { comparables: Comparable[] }) {
   if (!comparables.length) return null;
   return (
-    <div className="table-scroll">
+    <div className="table-scroll is-stacked">
       <table className="table">
         <thead>
           <tr>
@@ -18,16 +18,16 @@ export default function ComparablesTable({ comparables }: { comparables: Compara
         <tbody>
           {comparables.map((c) => (
             <tr key={c.id}>
-              <td>
+              <td className="cell-wide">
                 <a className="comp-name" href={`https://www.airbnb.com/rooms/${c.id}`} target="_blank" rel="noreferrer">
                   {c.name || "Untitled listing"}
                 </a>
                 <div className="muted small">{c.property_type} · {c.neighbourhood}</div>
               </td>
-              <td className="num">{c.accommodates}</td>
-              <td className="num">{c.bedrooms ?? "–"}</td>
-              <td className="num">{c.distance_km < 1 ? `${Math.round(c.distance_km * 1000)} m` : `${c.distance_km} km`}</td>
-              <td className="num strong">{baht(c.price)}</td>
+              <td className="num" data-label="Guests">{c.accommodates}</td>
+              <td className="num" data-label="Bedrooms">{c.bedrooms ?? "–"}</td>
+              <td className="num" data-label="Distance">{c.distance_km < 1 ? `${Math.round(c.distance_km * 1000)} m` : `${c.distance_km} km`}</td>
+              <td className="num strong" data-label="Per night">{baht(c.price)}</td>
             </tr>
           ))}
         </tbody>

@@ -68,7 +68,7 @@
   -webkit-font-smoothing: antialiased;
 }
 
-body { margin: 0; background: var(--n-bg); }
+body { margin: 0; padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); background: var(--n-bg); }
 ::selection { background: rgb(var(--n-mango-rgb) / 0.35); color: #fff; }
 
 /* ---------- motion kit: the river ---------- */

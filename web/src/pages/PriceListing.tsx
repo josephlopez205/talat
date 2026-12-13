@@ -35,6 +35,7 @@ export default function PriceListing({ meta, email, history, reopen, onReopenCon
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<ReturnType<typeof splitErrors>>({ byField: {}, general: [] });
   const run = useRef(0);
+  const resultCol = useRef<HTMLDivElement>(null);
 
   // Autosave the form as a draft (debounced).
   useEffect(() => {
@@ -80,6 +81,11 @@ export default function PriceListing({ meta, email, history, reopen, onReopenCon
       setComparables(comps.comparables);
       setPricedForm(target);
       onHistory(pushHistory(email, target, pred));
+      // In the one-column layout the result sits below the whole form, so bring it into view.
+      if (window.matchMedia("(max-width: 1180px)").matches) {
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        requestAnimationFrame(() => resultCol.current?.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" }));
+      }
 
       // What-if levers, in one batch request; quietly skipped if it fails.
       const variants = buildLevers(target, meta.amenities);
@@ -168,7 +174,7 @@ export default function PriceListing({ meta, email, history, reopen, onReopenCon
           </div>
         </div>
 
-        <div className="result-col">
+        <div className="result-col" ref={resultCol}>
           {prediction && pricedForm ? (
             <ResultCard meta={meta} prediction={prediction} comparables={comparables} compsMedian={compsMedian}
                         listing={pricedForm} stale={stale} levers={levers} leversLoading={leversLoading}
@@ -178,7 +184,7 @@ export default function PriceListing({ meta, email, history, reopen, onReopenCon
               <div className="empty-icon" aria-hidden>฿</div>
               <h3>{loading ? "Pricing…" : "No suggestion yet"}</h3>
               <p className="muted">
-                Click the map to place the listing, fill in the property details, then press{" "}
+                Place the listing on the map, fill in the property details, then press{" "}
                 <strong>Get suggested price</strong>. You'll see the suggestion, a likely range, what would move it,
                 and the nearby listings an analyst would normally check by hand.
               </p>

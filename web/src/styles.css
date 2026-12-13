@@ -356,7 +356,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--n
 .board .table td:first-child { font-family: inherit; font-size: 13.5px; }
 .board tr.active td { background: rgb(var(--n-teal-rgb) / 0.08); color: var(--n-teal); }
 .board tbody tr { cursor: pointer; }
-.board-bar { display: inline-block; height: 6px; border-radius: 999px; background: var(--n-mango); vertical-align: middle; margin-right: 8px; box-shadow: 0 0 6px rgb(var(--n-mango-rgb) / 0.6); }
+.board-bar { display: inline-block; width: calc(var(--share) * var(--board-bar, 80px)); height: 6px; border-radius: 999px; background: var(--n-mango); vertical-align: middle; margin-right: 8px; box-shadow: 0 0 6px rgb(var(--n-mango-rgb) / 0.6); }
 
 /* ---------- history ---------- */
 .history-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
@@ -481,3 +481,90 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--n
 .page-kicker { color: var(--n-mango); }
 
 @media (max-width: 900px) { .side-wave { display: none; } .sidebar { background: var(--n-bg-2); } }
+
+/* ---------- phones and tablets ---------- */
+/* One column: a slim top bar, and the sections as a labelled tab bar within thumb reach. */
+@media (max-width: 900px) {
+  :root { --tabbar: calc(62px + env(safe-area-inset-bottom)); --topbar: 57px; }
+  .shell { grid-template-rows: auto 1fr; }
+  /* A backdrop filter would make the sidebar, not the screen, the frame for the fixed tab bar. */
+  .sidebar { overflow: visible; backdrop-filter: none; justify-content: space-between; min-height: var(--topbar); padding: 6px 16px; }
+  .sidebar .side-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0;
+    height: var(--tabbar); padding: 0 4px env(safe-area-inset-bottom); overflow: visible; background: var(--n-bg-2); border-top: 1px solid var(--n-line); }
+  .side-link { flex-direction: column; justify-content: center; gap: 3px; padding: 0 2px; border-radius: 0; }
+  .side-link svg { width: 22px; height: 22px; }
+  .side-link span.side-label { display: block; font-size: 11px; line-height: 1.2; }
+  .side-link.active { background: none; color: var(--n-mango); }
+  .side-link.active::before { left: 22%; right: 22%; top: -1px; bottom: auto; border-radius: 0 0 3px 3px; }
+  .side-link .pill { position: absolute; top: 5px; left: calc(50% + 7px); margin: 0; padding: 0 5px; font-size: 10px; line-height: 15px; background: var(--n-mango); color: var(--n-on-light); font-weight: 700; }
+  .footer { padding-bottom: calc(var(--tabbar) + 24px); }
+  .toasts { left: 16px; right: 16px; bottom: calc(var(--tabbar) + 12px); align-items: center; }
+  .toast { min-width: 0; width: 100%; }
+  .form-footer { bottom: var(--tabbar); padding-bottom: 12px; z-index: 5; }
+  .form-footer-hint { display: none; }
+  .result-col { scroll-margin-top: calc(var(--topbar) + 14px); }
+
+  /* Touch sizes. iOS also zooms the page when a focused field is set smaller than 16px. */
+  .shell input:not([type="checkbox"]), .shell select, .shell textarea { font-size: 16px; min-height: 44px; }
+  .btn, .chip, .show-more, .segmented button { min-height: 44px; }
+  .btn-icon { width: 44px; }
+  .chip { padding: 5px 14px; font-size: 13.5px; }
+  .chips { gap: 8px; }
+  .link-btn, .disclosure { min-height: 40px; }
+  .stepper button { flex: 0 0 44px; }
+  .check { min-height: 40px; margin-top: 6px; }
+  .check input { width: 20px; height: 20px; flex: none; }
+  .district-badge button { width: 36px; height: 36px; }
+  .recent-item { min-height: 48px; }
+  .leaflet-touch .leaflet-bar a, .leaflet-bar a { width: 40px; height: 40px; line-height: 40px; }
+}
+
+@media (max-width: 640px) {
+  .page-head { gap: 16px; margin-bottom: 20px; }
+  .card { padding: 18px 16px; }
+  /* Short enough to leave page on either side to scroll by: dragging inside the map pans it. */
+  .map { height: 270px; }
+  .map-hint { top: auto; bottom: 30px; width: max-content; }
+  .map-corner { right: 16px; bottom: 10px; font-size: 11px; line-height: 1.35; }
+  .empty-state { padding: 28px 18px; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .kpi { padding: 14px; }
+  .kpi-value { font-size: 28px; }
+  .stat-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .stat { padding: 10px; }
+  .stat span { font-size: 10.5px; letter-spacing: 0.02em; }
+  .stat strong { font-size: 20px; }
+  .price-value { font-size: clamp(44px, 14vw, 56px); }
+  .vs-comps .delta { flex: none; white-space: nowrap; }
+  .disclosure-head { flex-wrap: wrap; row-gap: 2px; }
+  .disclosure-title { flex: 1; }
+  .disclosure-summary { flex: 0 0 100%; margin: 0; padding-left: 32px; white-space: normal; }
+  .quick-decision .btn { flex: 1 1 100%; }
+  .history-actions .btn { flex: 1; }
+  .board { --board-bar: 40px; }
+  .chart-wide text { font-size: 22px; }
+
+  /* Wide tables become a stack: the name on its own line, then labelled figures. */
+  .is-stacked { margin: 0; }
+  .is-stacked .table, .is-stacked tbody { display: block; }
+  .is-stacked thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .is-stacked tbody tr { display: grid; grid-template-columns: repeat(auto-fit, minmax(58px, 1fr)); gap: 8px; padding: 14px 0; border-bottom: 1px solid rgb(var(--n-line-rgb) / 0.6); }
+  .is-stacked-wide tbody tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .is-stacked tbody tr:last-child { border-bottom: 0; }
+  .is-stacked .table td { padding: 0; border: 0; }
+  .is-stacked .table td.num { text-align: left; }
+  .is-stacked .cell-wide { grid-column: 1 / -1; }
+  .is-stacked .cell-meta { color: var(--n-dim); font-size: 12px; }
+  .is-stacked td[data-label]::before { content: attr(data-label); display: block; color: var(--n-dim); font-size: 11px; font-weight: 400; }
+}
+@media (max-width: 360px) { .board { --board-bar: 0px; } .board-bar { margin: 0; } }
+
+/* A phone on its side: give the little height there is to the content. */
+@media (max-width: 900px) and (max-height: 480px) {
+  .sidebar, .form-footer { position: static; }
+  .result-col { scroll-margin-top: 12px; }
+}
+@media (max-width: 900px) { .card > .disclosure-block .disclosure-head { min-height: 44px; } }
+@media (max-width: 360px) { .stepper button { flex-basis: 38px; } .board .table td, .board .table th { padding-left: 4px; padding-right: 4px; } }
+@media (min-width: 1181px) and (max-width: 1440px) { .stat-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .stat { padding: 12px 10px; } .stat strong { font-size: 23px; } }
+@media (max-width: 360px) { .stat { padding: 10px 8px; } .stat strong { font-size: 17px; } .is-stacked:not(.is-stacked-wide) tbody tr { grid-template-columns: repeat(auto-fit, minmax(48px, 1fr)); gap: 8px 6px; } .is-stacked td[data-label]::before { font-size: 10.5px; } }

@@ -51,7 +51,8 @@ export default function BeforeAfter() {
   return (
     <div className="ba" ref={box} onPointerDown={onDown}
          onPointerMove={(e) => dragging.current && moveTo(e.clientX)}
-         onPointerUp={() => { dragging.current = false; }}>
+         onPointerUp={() => { dragging.current = false; }}
+         onPointerCancel={() => { dragging.current = false; }}>
       <div className="ba-layer"><Panel side={SIDES[1]} /></div>
       <div className="ba-layer ba-clip" style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}><Panel side={SIDES[0]} /></div>
       <div className="ba-handle" style={{ left: `${split}%` }} role="slider" tabIndex={0} aria-label="Compare the two approaches"

@@ -18,8 +18,8 @@ export default function PriceSkyline({ data }: { data: CityData }) {
   const peak = Math.log1p(Math.max(...counts));
 
   const marks = [
-    { price: median_price, label: `median ${thb(median_price)}`, cls: "mark-median" },
-    { price: p99_price, label: `top 1% start at ${thb(p99_price)}`, cls: "mark-tail" },
+    { price: median_price, name: "median", link: "", cls: "mark-median" },
+    { price: p99_price, name: "top 1%", link: " start at", cls: "mark-tail" },
   ];
 
   return (
@@ -60,7 +60,7 @@ export default function PriceSkyline({ data }: { data: CityData }) {
         return (
           <g key={m.cls} className={`skyline-mark ${m.cls}`}>
             <line x1={x} x2={x} y1={TOP - 12} y2={BASE} />
-            <text x={x + 6} y={TOP - 2}>{m.label}</text>
+            <text x={x + 6} y={TOP - 2}>{m.name}<tspan className="skyline-mark-link">{m.link}</tspan> {thb(m.price)}</text>
           </g>
         );
       })}

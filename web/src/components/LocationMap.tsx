@@ -63,7 +63,7 @@ export default function LocationMap({ position, comparables, onPick }: Props) {
           </Marker>
         )}
       </MapContainer>
-      {!position && <div className="map-hint">Click the map to place the listing</div>}
+      {!position && <div className="map-hint">Pick a spot on the map</div>}
     </div>
   );
 }

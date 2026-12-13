@@ -9,7 +9,7 @@ const FEATURES = [
   },
   {
     id: "market", tab: "Market explorer", title: "Read the whole city at a glance.",
-    text: "Every listing as a point of light. Filter by room type and price band, hover a dot, and light up a district to see its median and spread.",
+    text: "Every listing as a point of light. Filter by room type and price band, inspect any dot, and light up a district to see its median and spread.",
   },
   {
     id: "history", tab: "History & drafts", title: "Pick up where you left off.",

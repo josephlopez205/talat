@@ -13,7 +13,7 @@ export default function Ticker({ data }: { data: CityData }) {
   ));
   return (
     <div className="ticker" aria-label="Median asking price per night in the busiest districts">
-      <span className="ticker-label">Market board · median / night</span>
+      <span className="ticker-label">Market board<span className="ticker-label-more">&nbsp;· median / night</span></span>
       <div className="ticker-viewport">
         <div className="ticker-track">
           <div className="ticker-row">{row}</div>
