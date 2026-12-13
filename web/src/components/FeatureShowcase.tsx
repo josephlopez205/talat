@@ -8,15 +8,15 @@ const FEATURES = [
     text: "One more bedroom? A pool? Monthly stays only? Talat re-prices the listing with each change, so you know which upgrade is worth it before you publish.",
   },
   {
-    id: "market", tab: "Market explorer", title: "Read the whole city at a glance.",
-    text: "Every listing as a point of light. Filter by room type and price band, inspect any dot, and light up a district to see its median and spread.",
+    id: "market", tab: "Market explorer", title: "Explore asking prices across the city.",
+    text: "See every listing on one map. Filter by room type and price band, inspect any dot, and light up a district to see its median and spread.",
   },
   {
     id: "history", tab: "History & drafts", title: "Pick up where you left off.",
     text: "Half-finished listings are saved as drafts, and every listing you price is one click from being reopened and re-priced.",
   },
   {
-    id: "log", tab: "Pilot log", title: "Watch the model earn trust.",
+    id: "log", tab: "Pilot log", title: "See how often analysts change the price.",
     text: "Every published price is logged against the suggestion. Charts show how often, and how far, analysts override it.",
   },
 ] as const;

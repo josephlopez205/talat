@@ -31,7 +31,6 @@ export default function History({ email, history, onChange, onOpen }: Props) {
     <div className="page">
       <div className="page-head">
         <div>
-          <span className="page-kicker">Your pricings</span>
           <h1>Recently priced</h1>
           <p className="muted">
             Listings you priced in this browser (up to the last 25), kept on this device only. Reopen one to price it again.

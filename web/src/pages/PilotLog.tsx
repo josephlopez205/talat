@@ -125,7 +125,6 @@ function PageHead() {
   return (
     <div className="page-head">
       <div>
-        <span className="page-kicker">Pilot</span>
         <h1>Pilot log</h1>
         <p className="muted">
           Every price an analyst records. How often, and how far, analysts override the suggestion is the

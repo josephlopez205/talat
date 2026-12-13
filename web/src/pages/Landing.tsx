@@ -27,13 +27,13 @@ const DRIVERS = [
 const MAX_DELTA = DRIVERS[0].delta;
 
 const STOPS = [
-  { n: "01", name: "Locate", color: "#35c2b9",
+  { name: "Locate", color: "#35c2b9",
     text: "Drop a pin. We work out the district and how far the nearest BTS or MRT station is." },
-  { n: "02", name: "Describe", color: "#8fa4ff",
-    text: "Room type, guests, bedrooms, amenities and the listing text. Two minutes, no spreadsheets." },
-  { n: "03", name: "Price", color: "#f4b54a",
+  { name: "Describe", color: "#8fa4ff",
+    text: "Room type, guests, bedrooms, amenities and the listing text. It takes about two minutes." },
+  { name: "Price", color: "#f4b54a",
     text: "A suggested nightly rate, the range it is likely to land in, and the closest comparable listings." },
-  { n: "04", name: "Publish", color: "#e9774a",
+  { name: "Publish", color: "#e9774a",
     text: "Your analyst makes the call. Every decision is logged, so the model is judged on real outcomes." },
 ];
 
@@ -118,7 +118,6 @@ export default function Landing({ signedIn }: { signedIn: boolean }) {
         <section className="n-hero-river" aria-labelledby="hero-title">
           <RiverScene data={data}>
             <div className="n-wrap n-hero-copy">
-              <p className="n-eyebrow"><span className="n-dot" aria-hidden="true" /> {PRODUCT} <span className="n-eyebrow-thai" lang="th">{PRODUCT_THAI}</span> · now in pilot</p>
               <h1 id="hero-title" className="n-display">
                 Bangkok has always been a market.
                 <em className="n-hero-accent"> Know your price.</em>
@@ -147,12 +146,11 @@ export default function Landing({ signedIn }: { signedIn: boolean }) {
               <span className="n-name-say">ta·LÀAT</span>
             </div>
             <div>
-              <p className="n-kicker">The name</p>
               <h2 id="name-title" className="n-h2">Talat <span className="n-name-def">(n.) Thai for market.</span></h2>
               <p className="n-sub">
                 Walk any talat in Bangkok and the best stall-keepers can price anything at a glance: they know the street,
-                the stall next door and what the crowd will pay tonight. {PRODUCT} gives that instinct to anyone pricing a
-                room, using the whole city's market as its memory.
+                the stall next door and what the crowd will pay tonight. {PRODUCT} does the same for rooms, using
+                asking prices from across the city.
               </p>
               <ul className="n-stalls">
                 <li><b className="c-teal">Read the stalls</b><span>the closest comparable listings, on a map</span></li>
@@ -169,11 +167,10 @@ export default function Landing({ signedIn }: { signedIn: boolean }) {
         <section id="above" className="reveal n-section n-above">
           <div className="n-wrap n-split n-split-center">
             <div>
-              <p className="n-kicker">The market from above</p>
-              <h2 className="n-h2">Every lantern is a listing.</h2>
+              <h2 className="n-h2">Every light on this map is a listing.</h2>
               <p className="n-sub">
                 {(data?.points.length ?? 12000).toLocaleString()} real Bangkok listings, lit by asking price, with the BTS and MRT
-                lines that pull prices up around them. Watch a listing light up and call its price.
+                lines that pull prices up around them.
               </p>
               <ul className="n-legend" aria-label="Asking price per night">
                 {TIERS.map((t) => (
@@ -195,8 +192,7 @@ export default function Landing({ signedIn }: { signedIn: boolean }) {
         <section id="product" className="reveal n-section">
           <div className="n-wrap n-split">
             <div>
-              <p className="n-kicker">The product</p>
-              <h2 className="n-h2">A stall-keeper’s instinct, for people who price rooms for a living.</h2>
+              <h2 className="n-h2">A quicker way to price a new listing.</h2>
             </div>
             <div className="n-prose">
               <p>
@@ -205,14 +201,14 @@ export default function Landing({ signedIn }: { signedIn: boolean }) {
                 the same product.
               </p>
               <p>
-                {PRODUCT} prices the property, not the postcode. It weighs size, amenities, location and the description
+                {PRODUCT} looks at the property itself as well as the district. It weighs size, amenities, location and the description
                 together, shows the comparables it is reasoning from, and flags the cases where you should trust it less.
               </p>
             </div>
           </div>
 
           <div className="n-wrap n-mock" aria-hidden="true">
-            <div className="n-mock-bar"><i /><i /><i /><span>{PRODUCT} · Price a listing</span></div>
+            <div className="n-mock-bar"><span>{PRODUCT} · Price a listing</span></div>
             <div className="n-mock-body">
               <div className="n-mock-col">
                 <div className="n-mock-field"><em>Location</em>Khlong Toei · 380 m to BTS Asok</div>
@@ -233,9 +229,8 @@ export default function Landing({ signedIn }: { signedIn: boolean }) {
         {/* ---------- try it ---------- */}
         <section id="try" className="n-section reveal">
           <div className="n-wrap">
-            <p className="n-kicker">Try it now</p>
-            <h2 className="n-h2">Sketch a listing. Get a price in a heartbeat.</h2>
-            <p className="n-sub">This is the live model, not a demo animation. Change anything and watch the price move.</p>
+            <h2 className="n-h2">Try it with your own listing.</h2>
+            <p className="n-sub">Prices come from the live model. Change anything and the price updates.</p>
             {data && <LiveTry data={data} ctaHref={cta.href} />}
           </div>
         </section>
@@ -244,11 +239,10 @@ export default function Landing({ signedIn }: { signedIn: boolean }) {
         <section className="n-section reveal">
           <div className="n-wrap n-split n-split-center">
             <div>
-              <p className="n-kicker">Why not just use the median?</p>
               <h2 className="n-h2">Guessing from the neighbourhood misses by a third.</h2>
               <p className="n-sub">
                 Drag the divider. Same listings, never seen in training: the district median typically lands 37% away from
-                the real asking price. {PRODUCT} lands 23% away, because it prices the property, not the postcode.
+                the real asking price. {PRODUCT} lands 23% away, because it also looks at the property itself.
               </p>
             </div>
             <BeforeAfter />
@@ -258,13 +252,11 @@ export default function Landing({ signedIn }: { signedIn: boolean }) {
         {/* ---------- how it works ---------- */}
         <section id="how" className="reveal n-section">
           <div className="n-wrap">
-            <p className="n-kicker">How it works</p>
-            <h2 className="n-h2">Four stops from a new listing to a published price.</h2>
+            <h2 className="n-h2">How it works</h2>
             <ol className="n-line">
               {STOPS.map((s) => (
-                <li key={s.n} style={{ ["--stop" as string]: s.color }}>
+                <li key={s.name} style={{ ["--stop" as string]: s.color }}>
                   <span className="n-stop" aria-hidden="true" />
-                  <span className="n-stop-n">{s.n}</span>
                   <h3>{s.name}</h3>
                   <p>{s.text}</p>
                 </li>
@@ -276,8 +268,7 @@ export default function Landing({ signedIn }: { signedIn: boolean }) {
         {/* ---------- features ---------- */}
         <section id="features" className="n-section reveal">
           <div className="n-wrap">
-            <p className="n-kicker">Inside {PRODUCT}</p>
-            <h2 className="n-h2">Everything a pricing analyst reaches for, in one screen.</h2>
+            <h2 className="n-h2">What’s in the app</h2>
             <FeatureShowcase />
             <p className="n-footnote">Illustrative screens.</p>
           </div>
@@ -286,8 +277,7 @@ export default function Landing({ signedIn }: { signedIn: boolean }) {
         {/* ---------- the data ---------- */}
         <section id="data" className="reveal n-section n-section-data">
           <div className="n-wrap">
-            <p className="n-kicker">What the data says</p>
-            <h2 className="n-h2">Half of Bangkok asks under ฿1,600 a night. The skyline is the other half.</h2>
+            <h2 className="n-h2">Half of Bangkok asks under ฿1,600 a night.</h2>
             <p className="n-sub">
               Asking prices across {listings.toLocaleString()} listings, on a log scale. Most of the city sits in a tight
               band, then a thin tower of luxury listings climbs to ten, even a hundred, times the median. That tail is
@@ -323,12 +313,11 @@ export default function Landing({ signedIn }: { signedIn: boolean }) {
         {/* ---------- honest ---------- */}
         <section id="honest" className="reveal n-section">
           <div className="n-wrap">
-            <p className="n-kicker">Our approach</p>
-            <h2 className="n-h2">We tell you when not to trust us.</h2>
+            <h2 className="n-h2">Where the model can be wrong</h2>
             <div className="n-cards">
               <article className="n-card">
-                <h3>A range, not just a number</h3>
-                <p>Every suggestion comes with the band the real price should fall in four times out of five. On an
+                <h3>Every price comes with a range</h3>
+                <p>The real price should fall inside it four times out of five. On an
                   earlier market snapshot it held {FIGURES.rangeCoverage} of the time.</p>
               </article>
               <article className="n-card">
@@ -344,7 +333,7 @@ export default function Landing({ signedIn }: { signedIn: boolean }) {
               <article className="n-card">
                 <h3>A person decides</h3>
                 <p>{PRODUCT} is in a supervised pilot. An analyst approves every price, and their decisions are how we
-                  measure whether the model earns more trust.</p>
+                  measure how well the model is doing.</p>
               </article>
             </div>
           </div>
@@ -354,8 +343,7 @@ export default function Landing({ signedIn }: { signedIn: boolean }) {
         <section id="faq" className="n-section reveal">
           <div className="n-wrap n-split">
             <div>
-              <p className="n-kicker">Questions</p>
-              <h2 className="n-h2">The fine print, up front.</h2>
+              <h2 className="n-h2">Common questions</h2>
             </div>
             <div className="faq">
               {FAQ.map((f, i) => {
@@ -377,7 +365,7 @@ export default function Landing({ signedIn }: { signedIn: boolean }) {
         <section className="reveal n-closing">
           <RiverScene data={data} variant="compact" />
           <div className="n-wrap n-closing-inner">
-            <h2 className="n-display n-display-sm">The lanterns are lit. Price your listing <em className="n-hero-accent">tonight.</em></h2>
+            <h2 className="n-display n-display-sm">Price your next listing.</h2>
             <Link href={cta.href} className="n-btn n-btn-primary">{cta.label} <span aria-hidden="true">→</span></Link>
           </div>
         </section>

@@ -72,7 +72,6 @@ export default function Market() {
     <div className="page">
       <div className="page-head">
         <div>
-          <span className="page-kicker">Market explorer</span>
           <h1>Bangkok, by asking price</h1>
           <p className="muted">
             {data.points.length.toLocaleString()} listings sampled from the training snapshot (2026-09-22). These are

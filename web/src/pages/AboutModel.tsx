@@ -24,7 +24,6 @@ export default function AboutModel({ meta }: { meta: Metadata }) {
     <div className="page">
       <div className="page-head">
         <div>
-          <span className="page-kicker">Under the hood</span>
           <h1>About the model</h1>
           <p className="muted">
             What the suggestion is based on, how accurate it was on listings it had never seen, and where to be careful.

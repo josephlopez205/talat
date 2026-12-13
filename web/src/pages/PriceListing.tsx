@@ -141,7 +141,6 @@ export default function PriceListing({ meta, email, history, reopen, onReopenCon
     <div className="workbench">
       <div className="page-head">
         <div>
-          <span className="page-kicker">Talat</span>
           <h1>Price a new listing</h1>
           <p className="muted">Place the listing, describe it, and get a suggested nightly price with nearby comparables.</p>
         </div>

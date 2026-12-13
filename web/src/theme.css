@@ -56,8 +56,8 @@
   /* shape and light */
   --n-radius: 18px;
   --n-radius-sm: 12px;
-  --n-glow-teal: 0 0 0 3px rgb(var(--n-teal-rgb) / 0.18), 0 0 20px -6px rgb(var(--n-teal-rgb) / 0.55);
-  --n-glow-mango: 0 0 0 1px rgb(var(--n-mango-rgb) / 0.35), 0 10px 32px -10px rgb(var(--n-mango-rgb) / 0.6);
+  --n-glow-teal: 0 0 0 3px rgb(var(--n-teal-rgb) / 0.22);
+  --n-glow-mango: 0 6px 16px -8px rgb(0 0 0 / 0.6);
   --n-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 24px 50px -30px rgb(0 0 0 / 0.85);
   --n-float: cubic-bezier(0.22, 1, 0.36, 1); /* ease-out-quint: things settle on the water, no overshoot */
 

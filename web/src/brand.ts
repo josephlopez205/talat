@@ -3,7 +3,7 @@ export const PRODUCT = "Talat";
 // ตลาด (talàat): Thai for "market". The product reads Bangkok's market for rooms.
 export const PRODUCT_THAI = "ตลาด";
 export const PRODUCT_MEANING = "market";
-export const TAGLINE = "Pricing intelligence for Bangkok short-term rentals";
+export const TAGLINE = "Nightly price suggestions for Bangkok short-term rentals";
 
 // Headline figures, from reports/model_card.md (test set, evaluated once).
 export const FIGURES = {

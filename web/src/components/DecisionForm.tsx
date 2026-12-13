@@ -114,7 +114,7 @@ export default function DecisionForm({ prediction, listing, compsMedian, reasons
       {changed && (
         <p className={`adjustment ${Math.abs(adjustment) > 0.2 ? "big" : ""}`}>
           {signedPct(adjustment)} vs the suggestion
-          {Math.abs(adjustment) > 0.2 && " — a large override; a short note helps the model team."}
+          {Math.abs(adjustment) > 0.2 && ". That's a large change, so please add a short note."}
         </p>
       )}
       <div className="field-row">

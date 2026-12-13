@@ -30,14 +30,13 @@ export default function Login({ onSignedIn }: { onSignedIn: (s: Session) => void
             <strong className="c-mango">฿{median.toLocaleString()}</strong> is the median asking price across{" "}
             {listings.toLocaleString()} Bangkok listings.
           </p>
-          <p className="n-quote-sub">The other half is where pricing gets interesting.</p>
         </blockquote>
       </aside>
 
       <main className="n-login-main">
         <form className="n-login-card" onSubmit={submit} noValidate>
-          <h1>Welcome back to the market.</h1>
-          <p className="n-login-sub">Sign in to {PRODUCT} with the shared demo account to price new listings.</p>
+          <h1>Sign in</h1>
+          <p className="n-login-sub">Use the shared demo account to price new listings.</p>
 
           <label htmlFor="email">Demo account</label>
           <input id="email" type="email" value={DEMO_EMAIL} readOnly autoComplete="off" />
